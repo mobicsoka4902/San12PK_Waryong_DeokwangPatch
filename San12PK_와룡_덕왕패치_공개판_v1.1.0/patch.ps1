@@ -1002,6 +1002,10 @@ if (-not $Restore) {
   # 이전 판(v0.1.3 이하, v0.1.4 시험판)이 적용돼 있으면 다른 검사보다 먼저 알린다.
   $ap0 = Join-Path $game $arcName
   if ((Test-Path -LiteralPath $ap0) -and ($arcOldShas -contains (HashOf ([System.IO.File]::ReadAllBytes($ap0))))) { throw $oldVer }
+  # 맵만 넣는 전장패치 v1.0.0 이 들어 있으면 같은 자리를 쓰므로 먼저 되돌려야 한다
+  if ((Test-Path -LiteralPath $ap0) -and (HashOf ([System.IO.File]::ReadAllBytes($ap0))) -eq '20019E693A3FA0AF47ACF8D0499EB87887B716AE7C241F95B024AA4A95D249A0') {
+    throw '이 게임에는 맵만 넣는 「전장패치 v1.0.0」이 들어 있습니다. 아무것도 바꾸지 않았습니다.¶¶전장패치를 푼 폴더의 되돌리기.bat 을 먼저 실행한 뒤 다시 해 주세요. 덕왕패치에 그 맵들이 모두 들어 있습니다.'
+  }
   if ($hasCm -and (Hex (ReadAt $exe 1611360L 5)) -eq 'E99B50FD36') { throw $oldVer }
   # 패치 폴더(data)가 온전한지 먼저 본다.
   $reget = '패치 묶음을 다시 받아 새 폴더에 풀어 주세요.'
