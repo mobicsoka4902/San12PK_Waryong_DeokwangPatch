@@ -1,11 +1,11 @@
-﻿# 와룡 덕왕패치 v1.0.0 — 골라서 적용하는 창 (Windows PowerShell 5.1, 적용.bat 이 엶)
+﻿# 와룡 덕왕패치 v1.1.0 — 골라서 적용하는 창 (Windows PowerShell 5.1, 적용.bat 이 엶)
 #   이 창은 고르기만 합니다. 게임 파일을 읽고 쓰는 일은 모두 run.ps1 이 합니다(상태 읽기 -Status, 적용 -Pick, 되돌리기 -Restore, 와룡패치 깔기 -Install).
 #   -NoShow : 창을 만들기만 하고 띄우지 않음(시험용)
 param([switch]$NoShow)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $here = $PSScriptRoot
-$title = '와룡 덕왕패치 v1.0.0 - 골라서 적용하기'
+$title = '와룡 덕왕패치 v1.1.0 - 골라서 적용하기'
 $patchPs = Join-Path $here 'run.ps1'
 $rememberFile = Join-Path $here 'game_folder.txt'   # 직접 고른 게임 폴더를 기억
 trap { [void][System.Windows.Forms.MessageBox]::Show("창을 여는 중 오류가 났습니다. 게임 파일은 바꾸지 않았습니다.`n`n$_", $title, 'OK', 'Error'); break }
@@ -20,7 +20,7 @@ function M($id, $g, $n, $from, $city, $body, $def) {
   $off = $(if ($id -eq 'gd') { "체크를 끄면 원래 ${city} 맵이 열립니다." } else { "체크를 끄면 ${fromS}에서 공격해도 원래 ${city} 맵이 열립니다." })
   @{ id=$id; g=$g; n=$n; a="$from → $city"; def=$def; t="$t`r`n`r`n$body`r`n`r`n$off" }
 }
-$groups = @(@('o', '무장과 시나리오'), @('f', '기능'), @('h', '역사 전투 맵'), @('c', '대전맵'))
+$groups = @(@('o', '무장과 시나리오'), @('f', '기능'), @('h', '역사 전투 맵'), @('c', '성벽 있는 대전맵'))
 $opts = @(
   @{ id='mj'; g='o'; n='무장 413명 추가'; a='삼국지14의 역사 무장'; def=$true
      t="삼국지14에 나오는 역사 무장 413명을 얼굴, 열전, 능력치, 특기와 함께 더합니다. 시나리오 20개에 등장 연도와 소속에 맞춰 들어갑니다.`r`n`r`n넣은 뒤 새로 시작한 게임부터 나옵니다. 얼굴 파일이 커서 넣고 빼는 데 1~3분 걸리고, 게임 폴더에 약 470MB가 더 필요합니다.`r`n`r`n신무장 편집의 앞쪽 110칸에 만든 신무장은 게임에 들어오지 않게 됩니다. 그 칸을 새 무장이 쓰기 때문입니다.`r`n`r`n초상, 열전, 능력치의 권리는 KOEI TECMO GAMES에 있습니다. 허락을 받지 않은 비상업 팬 제작물입니다.`r`n`r`n아래 시나리오 황건초창기에는 이 항목이 꼭 필요합니다." }
@@ -46,6 +46,8 @@ $opts = @(
      t="도시가 함락될 때 출진해 있던 무장이 «출진» 상태로 남아 아무 데도 못 쓰게 되는 버그를 고칩니다.`r`n`r`n매달 초에 그런 무장을 찾아 자기 세력의 도시로 돌려보냅니다. 이미 그렇게 된 세이브의 무장도 돌아옵니다." }
   @{ id='mc'; g='f'; n='상인과 상인회장'; a='달마다 찾아오는 상점과 이야기'; def=$false
      t="달이 바뀌어 내 차례가 시작될 때 상인이 군단장을 찾아옵니다. 보물, 용병, 병장을 사고 금과 병량을 맞바꿀 수 있습니다.`r`n`r`n군단장과 같은 도시에 있는 여성 무장에게는 상인회장이 찾아옵니다. 거래를 거듭하면 친해지고, 나누는 이야기와 값이 달라집니다.`r`n`r`n상인회장은 가상의 인물입니다. 산 물건과 친한 정도는 세이브에 남습니다.`r`n`r`n게임 진행을 바꾸는 기능이라 처음에는 꺼져 있습니다." }
+  @{ id='ic'; g='f'; n='길 중간 요격'; a='성 전투 전에 들판 전투'; def=$false
+     t="도시를 치러 가는 길에서 들판 전투가 먼저 벌어질 수 있습니다. 내가 낀 전투에서만, 50% 확률로 일어납니다.`r`n`r`n내 도시가 공격받으면 나가서 요격할지 묻습니다. 내가 공격할 때는 수비 쪽 병력이 나보다 많거나 같으면 상대가 길로 나옵니다.`r`n`r`n큰 강을 건너는 길은 도하, 나머지 길은 분지에서 싸웁니다. 두 맵 모두 성벽과 성문이 없습니다. 역사 전투 맵이 열리는 방향과 허창을 칠 때는 요격이 없습니다.`r`n`r`n공격 쪽이 들판에서 지면 공격이 끝나고, 이기면 남은 부대로 성 전투를 합니다. 성 전투에서 지거나 퇴각하면 들판에서 잡은 포로도 풀려납니다.`r`n`r`n시골아조씨 님의 요격 시험판을 바탕으로 만들었습니다.`r`n`r`n게임 진행을 바꾸는 기능이라 처음에는 꺼져 있습니다." }
   (M 'jt' 'h' '가정' '장안' '천수' "부수는 성문은 없습니다. 작은 성은 열린 성문으로만 들어갑니다.`r`n병법진 1개, 강화진 1개, 중립 진 2개" $true)
   (M 'jq' 'h' '계교' '남피' '업' "성이 없는 맵입니다.`r`n병법진 1개, 중립 진 4개" $true)
   (M 'gd' 'h' '관도' '모든 방향' '허창' "성문 3개`r`n병법진 1개, 중립 진 5개" $true)
@@ -59,14 +61,13 @@ $opts = @(
   (M 'ys' 'h' '유수구' '수춘' '건업' "성이 없는 맵입니다.`r`n병법진 1개, 강화진 2개" $true)
   (M 'yl' 'h' '이릉' '영안' '강릉' "성문 1개 (내구 1200)`r`n병법진 1개, 강화진 5개`r`n강화진 5개는 처음부터 공격하는 쪽 것입니다." $true)
   (M 'jp' 'h' '장판파' '신야' '양양' "성문 3개 (내구 1200, 1200, 200)`r`n병법진 1개, 강화진 2개, 중립 진 2개" $true)
-  (M 'py' 'c' '분지' '업' '평원' "성이 없는 맵입니다.`r`n병법진 1개, 강화진 2개, 중립 진 2개" $false)
-  (M 'sh' 'c' '도하' '강릉·강하·장사' '시상' "성벽과 성문이 없는 강 맵입니다.`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'gj' 'c' '숲·절벽' '운남' '강주' "성문 3개 (내구 1200, 600, 200)`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'ml' 'c' '장성' '강릉' '무릉' "성문 3개 (내구 1100, 800, 800)`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'gh' 'c' '팔진' '시상' '강하' "성문 3개 (내구 800, 800, 800)`r`n병법진 1개, 강화진 3개, 중립 진 1개" $false)
 )
-# 상인회장은 자료(parts\mc\data)가 묶음에 들어온 뒤에만 보인다. run.ps1 도 같은 파일로 가린다
+# 상인회장과 요격은 자료가 묶음에 들어 있을 때만 보인다. run.ps1 도 같은 파일로 가린다
 if (-not (Test-Path -LiteralPath (Join-Path $here 'parts\mc\data\files.txt'))) { $opts = @($opts | Where-Object { $_.id -ne 'mc' }) }
+if (-not (Test-Path -LiteralPath (Join-Path $here 'parts\ic\data\cave.bin'))) { $opts = @($opts | Where-Object { $_.id -ne 'ic' }) }
 $byId = @{}; foreach ($o in $opts) { $byId[$o.id] = $o }
 
 # ---- 게임 폴더 찾기 ----
@@ -159,7 +160,7 @@ $lbName = New-Object System.Windows.Forms.Label; $lbName.Font = New-Object Syste
 $tbText = New-Object System.Windows.Forms.TextBox; $tbText.Multiline = $true; $tbText.ReadOnly = $true; $tbText.BorderStyle = 'None'; $tbText.BackColor = $pn.BackColor; $tbText.TabStop = $false; $tbText.ScrollBars = 'None'
 $tbText.Anchor = 'Top,Bottom,Left,Right'; $pn.Controls.Add($tbText)
 $lbBase = New-Object System.Windows.Forms.Label; $lbBase.ForeColor = $cGrey; $lbBase.Font = New-Object System.Drawing.Font('Malgun Gothic', 8.5)
-$lbBase.Text = "항상 들어가는 것: 출진 미리보기 튕김 수정, 전투 AI 수정`r`n일본판 San12PK.exe에는 대전맵 5곳과 이름 한글 입력만 들어갑니다."
+$lbBase.Text = "항상 들어가는 것: 출진 미리보기 튕김 수정, 전투 AI 수정`r`n일본판 San12PK.exe에는 성벽 있는 대전맵 3곳과 이름 한글 입력만 들어갑니다."
 $lbBase.SetBounds((Px 12), ($ph - (Px 80)), ($pw - (Px 24)), (Px 72)); $lbBase.Anchor = 'Bottom,Left,Right'; $pn.Controls.Add($lbBase)
 
 # 첫 그림: 창을 열면 오른쪽 칸 전체를 덮고, 목록에서 항목을 누르면 사라진다. 칸 비율이 다르면 남는 자리는 그림 아래쪽의 어두운 색
@@ -286,9 +287,9 @@ function Refresh-View() {
   if ($S.busy) { return }
   $lbSum.ForeColor = $cInk
   if (-not $S.ready) { return }
-  if ($S.jpOnly) { $lbSum.Text = $(if ($need) { '일본판만 있습니다. 적용하면 대전맵 5곳과 항상 들어가는 것이 들어갑니다.' } else { '일본판에 모두 들어 있습니다.' }) }
+  if ($S.jpOnly) { $lbSum.Text = $(if ($need) { '일본판만 있습니다. 적용하면 대전맵 3곳과 항상 들어가는 것이 들어갑니다.' } else { '일본판에 모두 들어 있습니다.' }) }
   elseif ($S.base -eq 'off') { $lbSum.Text = "처음 적용합니다. 고른 것 $(@($opts | Where-Object { $S.on[$_.id] }).Count)개를 넣습니다." }
-  elseif ($S.base -eq 'old') { $lbSum.Text = '앞서 받은 v1.0.0 이 들어 있습니다. 적용하기를 누르면 12-26 수정판으로 바뀝니다.' }
+  elseif ($S.base -eq 'old') { $lbSum.Text = '앞서 받은 v1.0.0 이 들어 있습니다. 적용하기를 누르면 v1.1.0 으로 바뀝니다.' }
   elseif ($ch.Count -gt 0) {
     $w = @($ch | ForEach-Object { "$($_[0]) $($_[1])" })
     $lbSum.Text = "바뀌는 것 $($ch.Count)개: " + $(if ($w.Count -gt 4) { ($w[0..3] -join ', ') + ' 등' } else { $w -join ', ' })

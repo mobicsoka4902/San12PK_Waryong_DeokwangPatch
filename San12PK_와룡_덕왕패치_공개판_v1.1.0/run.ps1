@@ -1,7 +1,7 @@
-﻿# 삼국지12 PK 와룡 덕왕패치 v1.0.0 — 창에서 고른 것을 한꺼번에 넣고 빼는 곳
+﻿# 삼국지12 PK 와룡 덕왕패치 v1.1.0 — 창에서 고른 것을 한꺼번에 넣고 빼는 곳
 #   patch.ps1   : 맵과 기본 기능(발탁 랜덤, 보물 몰수, COST 4단계, 이름 한글 입력, 일기토 등용). 혼자서도 돕니다.
 #   parts\<이름> : 따로 만든 패치를 그대로 담은 것. 이 파일이 정해진 순서로 켜고 끕니다. 폴더를 빼면 그 항목만 «넣을 수 없음»이 됩니다.
-#   켜는 순서   : patch.ps1 → 출진 고침 → 무장 → 대기만성 → 발탁 코스트(둘 중 하나) → 26번 → 상인회장(자료가 들어 있을 때만). 끄는 순서는 반대입니다.
+#   켜는 순서   : patch.ps1 → 출진 고침 → 무장 → 대기만성 → 발탁 코스트(둘 중 하나) → 26번 → 상인회장과 요격(자료가 들어 있을 때만). 끄는 순서는 반대입니다.
 #   옵션은 patch.ps1 과 같습니다: -Status, -Pick 이름들|default|all|none, -Restore, -Game, -Out
 #   -Install -Src 받은파일 [-Cost 1~5] [-WhiteBoxFix] : 와룡패치가 없는 게임에 와룡패치부터 깔기(parts\wr)
 param([switch]$Restore, [string]$Game = '', [string]$Pick = 'default', [switch]$Status, [string]$Out = '', [switch]$Install, [string]$Src = '', [string]$Cost = '3', [switch]$WhiteBoxFix)
@@ -26,9 +26,11 @@ $parts = @(
   @{ id='bg';  n='발탁 코스트: 뽑기';    def=$false; need=@();     not='bc'; kit='bg\gacha.ps1';       a=@{} }
   @{ id='s26'; n='26번 황건초창기';      def=$true;  need=@('mj'); not='';   kit='sc\scenpack.ps1';    a=@{ Id=26 } }
   @{ id='mc';  n='상인과 상인회장';      def=$false; need=@();     not='';   kit='mc\merchant.ps1';    a=@{} }
+  @{ id='ic';  n='길 중간 요격';         def=$false; need=@();     not='';   kit='ic\intercept.ps1';   a=@{} }
 )
-# 상인회장은 자료(parts\mc\data)가 묶음에 들어온 뒤에만 항목이 생긴다. 창(selector.ps1)도 같은 파일로 가린다
+# 상인회장과 요격은 자료(parts\mc\data, parts\ic\data)가 묶음에 들어 있을 때만 항목이 생긴다. 창(selector.ps1)도 같은 파일로 가린다
 if (-not (Test-Path -LiteralPath (Join-Path $partsDir 'mc\data\files.txt'))) { $parts = @($parts | Where-Object { $_.id -ne 'mc' }) }
+if (-not (Test-Path -LiteralPath (Join-Path $partsDir 'ic\data\cave.bin'))) { $parts = @($parts | Where-Object { $_.id -ne 'ic' }) }
 $byId = @{}; foreach ($p in $parts) { $byId[$p.id] = $p }
 $partIds = @($parts | ForEach-Object { $_.id })
 
@@ -65,6 +67,7 @@ function KitState($p) {
     $f = @($s.Substring(5) -split ', '); if ($f.Count -gt 3) { $f = @($f[0..2]) + "그 밖에 $($f.Count - 3)개" }
     return "${clash}$($f -join ', ') 가 원본과 다릅니다. parts\mj 폴더의 MujangPatch_Repair.bat 으로 원본을 되살리면 넣을 수 있지만, 그 파일들에 다른 모드가 바꾼 것(얼굴, 시나리오 등)은 원본으로 돌아갑니다"
   }
+  if ($p.id -eq 'ic' -and $s -like 'lock resfiles_intercept*') { return "${clash}게임 폴더에 이 패치가 만들지 않은 resfiles_intercept.bin 이 있습니다" }
   if ($s -eq 'lock other') { return "${clash}San12PK CostModZ.exe 의 같은 자리를 다른 패치가 쓰고 있습니다" }
   if ($s -match '^lock .*(다른 내용이 있어|다른 패치가 바꿔서)') { return "${clash}$(($s.Substring(5) -replace '^실행 파일', 'San12PK CostModZ.exe') -replace ' 손대지 않습니다$', ' 그대로 둡니다')" }
   return $s
