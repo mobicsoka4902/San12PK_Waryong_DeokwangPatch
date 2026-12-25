@@ -1,0 +1,188 @@
+N	256
+LEN	512126320
+E	0	2064	run	resfiles_03.bin	526364	6959e7c1237706b5d8189cc7e89518f9525d1040	jy_Stage.runs
+E	1	528432	run	resfiles_03.bin	262152	85ce6981f48ec391abc5fbea23767aaba406fb60	jy_CellDepth.runs
+E	2	790592	run	resfiles_02.bin	516112	e19426292b476dc7bd56993c5823967125057687	jy_Bmp2World.runs
+E	3	1306704	run	resfiles_03.bin	528400	cf56169db3c8c0ba081e5c5be559822b3161fb80	jy_GFlat.runs
+E	4	1835104	run	resfiles_03.bin	528400	41c5ae8e796f4f7d37a8433a4a41b9ffb650f547	jy_GStairs.runs
+E	5	2363504	run	resfiles_03.bin	528400	42040d644e15b69ecc757e85d47b560d470ca67e	jy_Grids.runs
+E	6	2891904	run	resfiles_05_pk.bin	1132544	3dc293b6ddc5e888e3ac2ba57404188b7b817d66	jy_MapInfo.runs
+E	7	4024448	file	jy_ObjS12.bin
+E	8	4026256	lzpapp	resfiles_25_pk.bin	4	dcffdc8ab59fd8e59db986d8749f7befd10edec3	jy_ObjLZP.tail
+E	9	7130672	file	mid_cf01.g1t
+E	10	8179292	file	mid_cf02.g1t
+E	11	9227912	file	mid_cf03.g1t
+E	12	10276532	file	mid_cf04.g1t
+E	13	11325152	file	mid_cf05.g1t
+E	14	12373776	runz	resfiles_03.bin	333	526364	df49e44b53c92cfc18874f87c05a36f6e96367d1	v/jt_StageData_bf10_KH.rz
+E	15	12900144	runz	resfiles_02.bin	9	516112	db2c3d0a74c163c91939040d1d2b3f8aed2f5661	v/jt_Bmp2WorldTbl_bf10_KH.rz
+E	16	13416256	runz	resfiles_03.bin	207	528400	4dc97afdd0843aea547f253381b42dd109a3bc5e	v/jt_GridsRenderdFlat_s_bf10_KH.rz
+E	17	13944656	runz	resfiles_03.bin	234	528400	11de05e8dbde59097debb91a25a2145e6432835b	v/jt_GridsRenderdStairs_s_bf10_KH.rz
+E	18	14473056	runz	resfiles_03.bin	261	528400	1e072b2759f6d2efe9f3daf2033190d728faa2bc	v/jt_GridsRenderd_s_bf10_KH.rz
+E	19	15001456	runz	resfiles_02.bin	36	16515072	d5aa4a245287ea5916a17681958ffe2c81af65f6	v/jt_BmpMapColor_s_bf10_KH.rz
+E	20	31516528	runz	resfiles_03.bin	9	8257536	c96bcf98c6ca9aba69e25a740f83519c60241000	v/jt_BmpMapXY_s_bf10_KH.rz
+E	21	39774064	runz	resfiles_03.bin	54	8257536	eab74587ca71f9e6ca2dc5eb2e2e88b2aa3e69e1	v/jt_BmpMapZ_s_bf10_KH.rz
+E	22	48031600	runz	resfiles_03.bin	288	262188	42720cd2904ae21217e89883bcfa7f867745d6aa	v/jt_MiniMap_bf10_KH.rz
+E	23	48293792	runz	resfiles_03.bin	99	1132544	7d528c8e9858d03b6b22ac3ad6720012b420a7a1	v/jt_BtlMapInfo_BF10.rz
+E	24	49426336	file	v/jt_BtlObjRelocatable_bf10_pk36.s12
+E	25	49427504	mixz	resfiles_25_pk.bin	9	e5d4f2cec7ee44ecc25ac8132ecadf2d2e3e7d96	v/jt_BtlObjRelocatable_bf10_pk9.mz
+E	26	52984080	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/jt_jt_23pk73.rz
+E	27	53003280	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/jt_jt_23pk75.rz
+E	28	53004368	runz	resfiles_03.bin	348	526364	a88764a315035ffce18f3feb295d9c8fa9a9aa4d	v/sy_StageData_bf25_SH.rz
+E	29	53530736	runz	resfiles_02.bin	24	516112	e1e6b5dab455ceb77e91d21b0b555bdf72faae64	v/sy_Bmp2WorldTbl_bf25_SH.rz
+E	30	54046848	runz	resfiles_03.bin	222	528400	f1bd1981b53c9476de50c9a9aba4b535daafbeba	v/sy_GridsRenderdFlat_s_bf25_SH.rz
+E	31	54575248	runz	resfiles_03.bin	249	528400	616186b3940196b379b80d835ad3be2c0d2cb9b5	v/sy_GridsRenderdStairs_s_bf25_SH.rz
+E	32	55103648	runz	resfiles_03.bin	276	528400	9580ced834cfc60091d2535ab1837fd76cb5b22b	v/sy_GridsRenderd_s_bf25_SH.rz
+E	33	55632048	runz	resfiles_02.bin	51	16515072	7be7d9b7659b6899695924cd6642c4f363fdc5fa	v/sy_BmpMapColor_s_bf25_SH.rz
+E	34	72147120	runz	resfiles_03.bin	24	8257536	4701f34f909999dc73eee8b7f74666678cc21a11	v/sy_BmpMapXY_s_bf25_SH.rz
+E	35	80404656	runz	resfiles_03.bin	69	8257536	3eb4f450f7348e92a6accc8a4adf3a2351b8fd31	v/sy_BmpMapZ_s_bf25_SH.rz
+E	36	88662192	runz	resfiles_03.bin	303	262188	859b3ca5aee0103b15136f4bc621c999d8b962e9	v/sy_MiniMap_bf25_SH.rz
+E	37	88924384	runz	resfiles_05_pk.bin	16	1132544	0263ce711e4db54627d5054d491dc4272365a11d	v/sy_BtlMapInfo_BF25_Fixed.rz
+E	38	90056928	runz	resfiles_03.bin	349	526364	880a8c983a90d7e20a5a695161e9247f871600aa	v/ys_StageData_bf26_HS.rz
+E	39	90583296	runz	resfiles_02.bin	25	516112	42a8522b553ffcaffc77158e388cc96210d746c7	v/ys_Bmp2WorldTbl_bf26_HS.rz
+E	40	91099408	runz	resfiles_03.bin	223	528400	0fe24cd942a65b3b9ca566705ea8ebf00416afc8	v/ys_GridsRenderdFlat_s_bf26_HS.rz
+E	41	91627808	runz	resfiles_03.bin	250	528400	3fb8bfc30af577d501528f742f6f4897f9ced9fe	v/ys_GridsRenderdStairs_s_bf26_HS.rz
+E	42	92156208	runz	resfiles_03.bin	277	528400	cc3f4fe690e5320cd7a79a3dea8f96997c83b58b	v/ys_GridsRenderd_s_bf26_HS.rz
+E	43	92684608	runz	resfiles_02.bin	52	16515072	4c1219b58108926e8621016716cd2354a2544ad8	v/ys_BmpMapColor_s_bf26_HS.rz
+E	44	109199680	runz	resfiles_03.bin	25	8257536	ce3bf484a3bc1edae2d7661226e38bd89c2719b0	v/ys_BmpMapXY_s_bf26_HS.rz
+E	45	117457216	runz	resfiles_03.bin	70	8257536	27ee2fc9c58d013c9fda778444a0dee2dec52922	v/ys_BmpMapZ_s_bf26_HS.rz
+E	46	125714752	runz	resfiles_03.bin	304	262188	dca4448691fc6013b5c00f8fdc96605ce74ac7a4	v/ys_MiniMap_bf26_HS.rz
+E	47	125976944	runz	resfiles_03.bin	115	1132544	e5a75dccc42c40fb7908edbade7430f89c3bfaa5	v/ys_BtlMapInfo_BF26.rz
+E	48	127109488	file	v/ys_BtlObjRelocatable_bf26_pk52.s12
+E	49	127110528	mixz	resfiles_25_pk.bin	25	001b93439c73d6c50e405d15fa1600b6aa894d8f	v/ys_BtlObjRelocatable_bf26_pk25.mz
+E	50	130214544	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/ys_ys_23pk73.rz
+E	51	130233744	runz	resfiles_03.bin	344	526364	ba4a5b25207bea795e450189cfa16e3e6c4bea0e	v/sj_StageData_bf21_HS.rz
+E	52	130760112	runz	resfiles_02.bin	20	516112	fec00e6d1ec19c6d79e1621cad68eaa9a2ee9587	v/sj_Bmp2WorldTbl_bf21_HS.rz
+E	53	131276224	runz	resfiles_03.bin	218	528400	6cc4a41e2bee97f4423492863b812094070f8198	v/sj_GridsRenderdFlat_s_bf21_HS.rz
+E	54	131804624	runz	resfiles_03.bin	245	528400	e6b8075647be269b7f1abd9f3636bfd1e8ae4e5b	v/sj_GridsRenderdStairs_s_bf21_HS.rz
+E	55	132333024	runz	resfiles_03.bin	272	528400	f0b7b3b4cdd0ee224529259ca3d981c55c1a6fea	v/sj_GridsRenderd_s_bf21_HS.rz
+E	56	132861424	runz	resfiles_02.bin	47	16515072	f02006aaf574c0148f3e12f8bc550b80e71fbf3d	v/sj_BmpMapColor_s_bf21_HS.rz
+E	57	149376496	runz	resfiles_03.bin	20	8257536	f9d972d5b117a4dafdf6a5eaada73e255472f6ef	v/sj_BmpMapXY_s_bf21_HS.rz
+E	58	157634032	runz	resfiles_03.bin	65	8257536	5b3c4ca6c679f8e5c2da278f2e9a39714a841e26	v/sj_BmpMapZ_s_bf21_HS.rz
+E	59	165891568	runz	resfiles_03.bin	299	262188	670ae8bcb383f0d2fc7a9f8a21366142f6fd8b87	v/sj_MiniMap_bf21_HS.rz
+E	60	166153760	runz	resfiles_05_pk.bin	13	1132544	c2854de994e7cb8b4b84a6eca259b1bce5843095	v/sj_BtlMapInfo_BF21_Fixed.rz
+E	61	167286304	file	v/sj_BtlObjRelocatable_bf21_pk47.s12
+E	62	167287984	mixz	resfiles_25_pk.bin	20	b049bc9c5668677734334ccf5c8d10fa05f2c3c8	v/sj_BtlObjRelocatable_bf21_pk20.mz
+E	63	171368240	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/sj_sj_23pk73.rz
+E	64	171387440	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/sj_sj_23pk75.rz
+E	65	171388528	runz	resfiles_03.bin	341	526364	ce5974ef0ef0390ee92914086ec4103d3c8a9ef9	v/yk_StageData_bf18_HS.rz
+E	66	171914896	runz	resfiles_02.bin	17	516112	953c21edf55921bf96b5371f295be9e2ad2bde0d	v/yk_Bmp2WorldTbl_bf18_HS.rz
+E	67	172431008	runz	resfiles_03.bin	215	528400	4c5a3f3bf8acb983394d31143a11011e473e37ae	v/yk_GridsRenderdFlat_s_bf18_HS.rz
+E	68	172959408	runz	resfiles_03.bin	242	528400	634f6a99857a3c6a76258819cddadda790a02baf	v/yk_GridsRenderdStairs_s_bf18_HS.rz
+E	69	173487808	runz	resfiles_03.bin	269	528400	ee41d223de7f54017ac100da1d283ace1465bfbe	v/yk_GridsRenderd_s_bf18_HS.rz
+E	70	174016208	runz	resfiles_02.bin	44	16515072	d999bbf14b9418d3e1aeee3147e24c9e163b9989	v/yk_BmpMapColor_s_bf18_HS.rz
+E	71	190531280	runz	resfiles_03.bin	17	8257536	2520e88b72de45014902e4d8f2b31019256239e1	v/yk_BmpMapXY_s_bf18_HS.rz
+E	72	198788816	runz	resfiles_03.bin	62	8257536	d0368416d438680506c7b4d3c556e096ecca6901	v/yk_BmpMapZ_s_bf18_HS.rz
+E	73	207046352	runz	resfiles_03.bin	296	262188	6f25d723b85931d8f13383635840d85442c4561a	v/yk_MiniMap_bf18_HS.rz
+E	74	207308544	runz	resfiles_05_pk.bin	11	1132544	2170e21b77a7d31279206a9ad4ad238b3e6a3e92	v/yk_BtlMapInfo_BF18_Fixed.rz
+E	75	208441088	file	v/yk_BtlObjRelocatable_bf18_pk44.s12
+E	76	208442896	mixz	resfiles_25_pk.bin	17	0bae23951900f56080e3eff4a2d7ff93531bf273	v/yk_BtlObjRelocatable_bf18_pk17.mz
+E	77	212180128	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/yk_yk_23pk73.rz
+E	78	212199328	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/yk_yk_23pk75.rz
+E	79	212200416	runz	resfiles_03.bin	350	526364	59adc272ae2a18c2ed1ef9a7bb81620ae8f2cc93	v/bw_StageData_bf27_HS.rz
+E	80	212726784	runz	resfiles_02.bin	26	516112	32a005043eee4f8be0b743afe2413fb7829a8b9d	v/bw_Bmp2WorldTbl_bf27_HS.rz
+E	81	213242896	runz	resfiles_03.bin	224	528400	0f3723dbe9acdd520faaf2c83ecb9187d6ef3c01	v/bw_GridsRenderdFlat_s_bf27_HS.rz
+E	82	213771296	runz	resfiles_03.bin	251	528400	40daa42f345a430401b135cfd83c6fa9ed1ddb54	v/bw_GridsRenderdStairs_s_bf27_HS.rz
+E	83	214299696	runz	resfiles_03.bin	278	528400	5c83e906b981699d1d49b4bc5aaccf5584ecc124	v/bw_GridsRenderd_s_bf27_HS.rz
+E	84	214828096	runz	resfiles_02.bin	53	16515072	c98433e6843e0bd7b456c939df104b7c386161f6	v/bw_BmpMapColor_s_bf27_HS.rz
+E	85	231343168	runz	resfiles_03.bin	26	8257536	d94b658842940a1a08134ec2a4bb708e7df012b7	v/bw_BmpMapXY_s_bf27_HS.rz
+E	86	239600704	runz	resfiles_03.bin	71	8257536	d9899d7b40acf568886ace9350bfe18f1997907c	v/bw_BmpMapZ_s_bf27_HS.rz
+E	87	247858240	runz	resfiles_03.bin	305	262188	d10e17971bd33add4c49ca66b7e9a7028a027b30	v/bw_MiniMap_bf27_HS.rz
+E	88	248120432	runz	resfiles_05_pk.bin	17	1132544	3e32ef3c27445b9deadae7fd0752959d727d2142	v/bw_BtlMapInfo_BF27_Fixed.rz
+E	89	249252976	file	v/bw_BtlObjRelocatable_bf27_pk53.s12
+E	90	249254208	mixz	resfiles_25_pk.bin	26	b5e8f417c4f4cb89b9e460ce78c4a2bd0457f2ec	v/bw_BtlObjRelocatable_bf27_pk26.mz
+E	91	252885648	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/bw_bw_23pk73.rz
+E	92	252904848	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/bw_bw_23pk75.rz
+E	93	252905936	runz	resfiles_03.bin	347	526364	659e0e62eeec1fee16ee32dd0a1fb207bec3eb37	v/jp_StageData_bf24_KH.rz
+E	94	253432304	runz	resfiles_02.bin	23	516112	5a49f76e880f6bd471e3692db9e9b97e5f7d8c87	v/jp_Bmp2WorldTbl_bf24_KH.rz
+E	95	253948416	runz	resfiles_03.bin	221	528400	d7d9f35cd54f4477efcfe794ef0572a3c2c9efd1	v/jp_GridsRenderdFlat_s_bf24_KH.rz
+E	96	254476816	runz	resfiles_03.bin	248	528400	42276504e3744076a888d874249d81b7a0d68748	v/jp_GridsRenderdStairs_s_bf24_KH.rz
+E	97	255005216	runz	resfiles_03.bin	275	528400	3008fa24fc0fad714cdff1f6e70db45d20ac279b	v/jp_GridsRenderd_s_bf24_KH.rz
+E	98	255533616	runz	resfiles_02.bin	50	16515072	180f1b2a2a043f9bc64a14136ce30084c0ae0131	v/jp_BmpMapColor_s_bf24_KH.rz
+E	99	272048688	runz	resfiles_03.bin	23	8257536	b12f3e74f9229877acb487af248be36229fd9069	v/jp_BmpMapXY_s_bf24_KH.rz
+E	100	280306224	runz	resfiles_03.bin	68	8257536	6f3277ce2f8b74af0be1063f34f7073d590e7e9f	v/jp_BmpMapZ_s_bf24_KH.rz
+E	101	288563760	runz	resfiles_03.bin	302	262188	affeebf93c1e3b7a6c4910f544537b25c4a47687	v/jp_MiniMap_bf24_KH.rz
+E	102	288825952	runz	resfiles_05_pk.bin	15	1132544	24887c8e8d455675cca01b9481279d28bdfab837	v/jp_BtlMapInfo_BF24_Fixed.rz
+E	103	289958496	file	v/jp_BtlObjRelocatable_bf24_pk50.s12
+E	104	289960496	mixz	resfiles_25_pk.bin	23	2cb369c0e4c5ff5b8a31288470e9057616919919	v/jp_BtlObjRelocatable_bf24_pk23.mz
+E	105	293958160	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/jp_jp_23pk73.rz
+E	106	293977360	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/jp_jp_23pk75.rz
+E	107	293978448	runz	resfiles_03.bin	342	526364	a3fb1f127122a4291470fb5bf7498951d753ed96	v/bm_StageData_bf19_KS.rz
+E	108	294504816	runz	resfiles_02.bin	18	516112	19173455395b84238c8d1ee4a11dd3c29ba4205a	v/bm_Bmp2WorldTbl_bf19_KS.rz
+E	109	295020928	runz	resfiles_03.bin	216	528400	fb39e561fb9be6fccfa7af5d8946c437aea85bfb	v/bm_GridsRenderdFlat_s_bf19_KS.rz
+E	110	295549328	runz	resfiles_03.bin	243	528400	2e486fda629be3e3b2a2683ee42e8bf9eb67d41d	v/bm_GridsRenderdStairs_s_bf19_KS.rz
+E	111	296077728	runz	resfiles_03.bin	270	528400	2b3f6095c023ff2e8e3b198190ce39476cc201e4	v/bm_GridsRenderd_s_bf19_KS.rz
+E	112	296606128	runz	resfiles_02.bin	45	16515072	8ba7a8f1ab49616752f8f69940a57ac39bb10db6	v/bm_BmpMapColor_s_bf19_KS.rz
+E	113	313121200	runz	resfiles_03.bin	18	8257536	f50490bdfef3f157cb93e3e3ad3480db629366eb	v/bm_BmpMapXY_s_bf19_KS.rz
+E	114	321378736	runz	resfiles_03.bin	63	8257536	41553ef13ed3e078f70b7800033a9750e6ddc070	v/bm_BmpMapZ_s_bf19_KS.rz
+E	115	329636272	runz	resfiles_03.bin	297	262188	033678010b7c4db03b55f63bc27e608cf275d58b	v/bm_MiniMap_bf19_KS.rz
+E	116	329898464	runz	resfiles_03.bin	108	1132544	ad7fbbd8eb48d2dfc240504533dd71cb2d8d9aa6	v/bm_BtlMapInfo_BF19.rz
+E	117	331031008	file	v/bm_BtlObjRelocatable_bf19_pk45.s12
+E	118	331032112	mixz	resfiles_25_pk.bin	18	09b3a9967807e5a5aa44567652472da9aa85b79b	v/bm_BtlObjRelocatable_bf19_pk18.mz
+E	119	334629072	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/bm_bm_23pk73.rz
+E	120	334648272	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/bm_bm_23pk75.rz
+E	121	334649360	runz	resfiles_03.bin	336	526364	67f3c4bf4ce0f6eec20730db4f2edcfe4967452e	v/yl_StageData_bf13_KS.rz
+E	122	335175728	runz	resfiles_02.bin	12	516112	db2e74d024d895d81cc8d9bffea42d092ec3ccb5	v/yl_Bmp2WorldTbl_bf13_KS.rz
+E	123	335691840	runz	resfiles_03.bin	210	528400	5bf3f749d4f4ffea6bbc49ef91009c3dfb0d4717	v/yl_GridsRenderdFlat_s_bf13_KS.rz
+E	124	336220240	runz	resfiles_03.bin	237	528400	80b6ec930eedb2f0595c49629932990bae809837	v/yl_GridsRenderdStairs_s_bf13_KS.rz
+E	125	336748640	runz	resfiles_03.bin	264	528400	7265f7e2cd3507f372d50b46f1d481de209b4a61	v/yl_GridsRenderd_s_bf13_KS.rz
+E	126	337277040	runz	resfiles_02.bin	39	16515072	22e969195ec5c3e0765cc926f4d70de4cd280d8f	v/yl_BmpMapColor_s_bf13_KS.rz
+E	127	353792112	runz	resfiles_03.bin	12	8257536	3431a5c10174b03eef92bee2886a6859f9d55072	v/yl_BmpMapXY_s_bf13_KS.rz
+E	128	362049648	runz	resfiles_03.bin	57	8257536	90d94fe9864d0e56fe9df99799bcf02b59599dcf	v/yl_BmpMapZ_s_bf13_KS.rz
+E	129	370307184	runz	resfiles_03.bin	291	262188	f6fd3f2f0a662c1bd98e5b96b6faf77127fd5c3d	v/yl_MiniMap_bf13_KS.rz
+E	130	370569376	runz	resfiles_03.bin	102	1132544	3c84446c55cbd16cf8e73e821af8de70e8d30753	v/yl_BtlMapInfo_BF13.rz
+E	131	371701920	file	v/yl_BtlObjRelocatable_bf13_pk39.s12
+E	132	371703920	mixz	resfiles_25_pk.bin	12	4bda7653152cf22a7c34d18d2df63993ac6f31e8	v/yl_BtlObjRelocatable_bf13_pk12.mz
+E	133	376226464	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/yl_yl_23pk73.rz
+E	134	376245664	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/yl_yl_23pk75.rz
+E	135	376246752	runz	resfiles_00.bin	84	526364	bd8849eba9bf48c27487995ec7189b116ed8570b	v/jq_StageData_CF01_CG.rz
+E	136	376773120	runz	resfiles_00.bin	51	516112	2809fd02125ce4acbc6c074ee39dab291783ebc7	v/jq_Bmp2WorldTbl_CF01_CG.rz
+E	137	377289232	runz	resfiles_00.bin	72	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/jq_GridsRenderdFlat_s_CF01_CG.rz
+E	138	377817632	runz	resfiles_00.bin	75	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/jq_GridsRenderdStairs_s_CF01_CG.rz
+E	139	378346032	runz	resfiles_00.bin	78	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/jq_GridsRenderd_s_CF01_CG.rz
+E	140	378874432	runz	resfiles_00.bin	54	16515072	f3c9fc337feadaf8f05d28a607ca797056dc5e89	v/jq_BmpMapColor_s_CF01_CG.rz
+E	141	395389504	runz	resfiles_00.bin	57	8257536	91168f8618433fe54c65e11e1a852c9f61517699	v/jq_BmpMapXY_s_CF01_CG.rz
+E	142	403647040	runz	resfiles_00.bin	60	8257536	942883e03cc90afe900c5090eed690ef39ec7f4d	v/jq_BmpMapZ_s_CF01_CG.rz
+E	143	411904576	runz	resfiles_00.bin	81	262188	e5c8205865cf53cad38255f33e05295f9cd690aa	v/jq_MiniMap_CF01_CG.rz
+E	144	412166768	runz	resfiles_05_pk.bin	18	1132544	98bbac8bdd595640d2e835b65c23313e4eaaddbd	v/jq_BtlMapInfo_CF01.rz
+E	145	413299312	file	v/jq_BtlObjRelocatable_cf01_CG.s12
+E	146	413300608	runz	resfiles_03.bin	339	526364	f7e000d55e9220de5725e50d8947059d772b93f5	v/gd_StageData_bf16_CG.rz
+E	147	413826976	runz	resfiles_02.bin	15	516112	8d4697166075a9b2697475ec49f46997c21fe0e1	v/gd_Bmp2WorldTbl_bf16_CG.rz
+E	148	414343088	runz	resfiles_03.bin	213	528400	f37e71299b4e8e3285a52c57fd238452df1b9b78	v/gd_GridsRenderdFlat_s_bf16_CG.rz
+E	149	414871488	runz	resfiles_03.bin	240	528400	8881dde7c63b4f32e9851cce485499a1ae174436	v/gd_GridsRenderdStairs_s_bf16_CG.rz
+E	150	415399888	runz	resfiles_03.bin	267	528400	d9b89335b9e74049aa6c74ddac46b5439cdcc892	v/gd_GridsRenderd_s_bf16_CG.rz
+E	151	415928288	runz	resfiles_02.bin	42	16515072	fc64d2add75f0a251448e9c407cbafb51f3e9b3e	v/gd_BmpMapColor_s_bf16_CG.rz
+E	152	432443360	runz	resfiles_03.bin	15	8257536	b3cd9a6d16b34386c383fed103f379a7b516bfd3	v/gd_BmpMapXY_s_bf16_CG.rz
+E	153	440700896	runz	resfiles_03.bin	60	8257536	6e59b233ade3202715f7bb106b4722a0deb495d8	v/gd_BmpMapZ_s_bf16_CG.rz
+E	154	448958432	runz	resfiles_03.bin	294	262188	f248533790e1b0a3070896cca86958bc9e9891cd	v/gd_MiniMap_bf16_CG.rz
+E	155	449220624	runz	resfiles_05_pk.bin	9	1132544	29c91cb1985e9747828277b6db3253e161d055f6	v/gd_BtlMapInfo_BF16_Fixed.rz
+E	156	450353168	file	v/gd_BtlObjRelocatable_bf16_pk42.s12
+E	157	450355232	mixz	resfiles_25_pk.bin	15	d783ff8c97c2d9dfa477f4f73558a057e00620ed	v/gd_BtlObjRelocatable_bf16_pk15.mz
+E	158	454446160	runz	resfiles_23_pk.bin	75	1080	4409a19bc7eea10e2f00e96b9a90452d80bbfb49	v/gd_gd_23pk75.rz
+E	159	454447248	runz	resfiles_00.bin	84	526364	bd8849eba9bf48c27487995ec7189b116ed8570b	v/kj_StageData_CF01_CG.rz
+E	160	454973616	runz	resfiles_00.bin	51	516112	2809fd02125ce4acbc6c074ee39dab291783ebc7	v/kj_Bmp2WorldTbl_CF01_CG.rz
+E	161	455489728	runz	resfiles_00.bin	72	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/kj_GridsRenderdFlat_s_CF01_CG.rz
+E	162	456018128	runz	resfiles_00.bin	75	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/kj_GridsRenderdStairs_s_CF01_CG.rz
+E	163	456546528	runz	resfiles_00.bin	78	528400	5330f546ef835efda7ca5e5968f27990e780624a	v/kj_GridsRenderd_s_CF01_CG.rz
+E	164	457074928	runz	resfiles_00.bin	54	16515072	f3c9fc337feadaf8f05d28a607ca797056dc5e89	v/kj_BmpMapColor_s_CF01_CG.rz
+E	165	473590000	runz	resfiles_00.bin	57	8257536	91168f8618433fe54c65e11e1a852c9f61517699	v/kj_BmpMapXY_s_CF01_CG.rz
+E	166	481847536	runz	resfiles_00.bin	60	8257536	942883e03cc90afe900c5090eed690ef39ec7f4d	v/kj_BmpMapZ_s_CF01_CG.rz
+E	167	490105072	runz	resfiles_00.bin	81	262188	e5c8205865cf53cad38255f33e05295f9cd690aa	v/kj_MiniMap_CF01_CG.rz
+E	168	490367264	runz	resfiles_05_pk.bin	18	1132544	98bbac8bdd595640d2e835b65c23313e4eaaddbd	v/kj_BtlMapInfo_CF01.rz
+E	169	491499808	file	v/kj_BtlObjRelocatable_cf01_CG.s12
+E	170	491501104	file	v/mid_jt.g1t
+E	171	492549728	file	v/mid_sy.g1t
+E	172	493598352	file	v/mid_ys.g1t
+E	173	494646976	file	v/mid_sj.g1t
+E	174	495695600	file	v/mid_yk.g1t
+E	175	496744224	file	v/mid_bw.g1t
+E	176	497792848	file	v/mid_jp.g1t
+E	177	498841472	file	v/mid_bm.g1t
+E	178	499890096	file	v/mid_yl.g1t
+E	179	500938720	file	v/mid_jq.g1t
+E	180	501987344	file	v/mid_gd.g1t
+E	181	503035968	file	v/mid_kj.g1t
+E	182	504084592	mixz	resfiles_23_pk.bin	0	1cd936e129f1c94804518d6d33a1b57b54e2ab46	v/cf01n_BtlObjRelocatable_cf01_CG.mz
+E	183	507805464	file	v/syn_BtlObjRelocatable_bf25_pk51.s12
+E	184	507807652	mixz	resfiles_25_pk.bin	24	f724f8818181fcd0041be8bf81d393473a73eba9	v/syn_BtlObjRelocatable_bf25_pk24.mz
+E	185	512107120	runz	resfiles_23_pk.bin	73	19200	07f69d85d34833bf711223fff57ad3359b568ada,c59a3b9dc58bf11c42cc101aaa62dabf6de20be1,f276894b8b89743cbe63e36ffe732a62f53e7533,5b83864fda3d5047815f7b779eaa2d71c1beb3ac	v/sy_sy_23pk73.rz
