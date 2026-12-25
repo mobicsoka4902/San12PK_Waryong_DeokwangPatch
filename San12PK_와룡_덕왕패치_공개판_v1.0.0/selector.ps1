@@ -60,7 +60,7 @@ $opts = @(
   (M 'yl' 'h' '이릉' '영안' '강릉' "성문 1개 (내구 1200)`r`n병법진 1개, 강화진 5개`r`n강화진 5개는 처음부터 공격하는 쪽 것입니다." $true)
   (M 'jp' 'h' '장판파' '신야' '양양' "성문 3개 (내구 1200, 1200, 200)`r`n병법진 1개, 강화진 2개, 중립 진 2개" $true)
   (M 'py' 'c' '분지' '업' '평원' "성이 없는 맵입니다.`r`n병법진 1개, 강화진 2개, 중립 진 2개" $false)
-  (M 'sh' 'c' '도하' '강릉·강하·장사' '시상' "성문 2개 (내구 800, 200)`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
+  (M 'sh' 'c' '도하' '강릉·강하·장사' '시상' "성벽과 성문이 없는 강 맵입니다.`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'gj' 'c' '숲·절벽' '운남' '강주' "성문 3개 (내구 1200, 600, 200)`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'ml' 'c' '장성' '강릉' '무릉' "성문 3개 (내구 1100, 800, 800)`r`n병법진 1개, 강화진 2개, 중립 진 1개" $false)
   (M 'gh' 'c' '팔진' '시상' '강하' "성문 3개 (내구 800, 800, 800)`r`n병법진 1개, 강화진 3개, 중립 진 1개" $false)
@@ -159,7 +159,7 @@ $lbName = New-Object System.Windows.Forms.Label; $lbName.Font = New-Object Syste
 $tbText = New-Object System.Windows.Forms.TextBox; $tbText.Multiline = $true; $tbText.ReadOnly = $true; $tbText.BorderStyle = 'None'; $tbText.BackColor = $pn.BackColor; $tbText.TabStop = $false; $tbText.ScrollBars = 'None'
 $tbText.Anchor = 'Top,Bottom,Left,Right'; $pn.Controls.Add($tbText)
 $lbBase = New-Object System.Windows.Forms.Label; $lbBase.ForeColor = $cGrey; $lbBase.Font = New-Object System.Drawing.Font('Malgun Gothic', 8.5)
-$lbBase.Text = "항상 들어가는 것: 진양 서쪽 관문, 출진 미리보기 튕김 수정, 전투 AI 수정`r`n일본판 San12PK.exe에는 대전맵 5곳과 이름 한글 입력만 들어갑니다."
+$lbBase.Text = "항상 들어가는 것: 출진 미리보기 튕김 수정, 전투 AI 수정`r`n일본판 San12PK.exe에는 대전맵 5곳과 이름 한글 입력만 들어갑니다."
 $lbBase.SetBounds((Px 12), ($ph - (Px 80)), ($pw - (Px 24)), (Px 72)); $lbBase.Anchor = 'Bottom,Left,Right'; $pn.Controls.Add($lbBase)
 
 # 첫 그림: 창을 열면 오른쪽 칸 전체를 덮고, 목록에서 항목을 누르면 사라진다. 칸 비율이 다르면 남는 자리는 그림 아래쪽의 어두운 색
@@ -288,6 +288,7 @@ function Refresh-View() {
   if (-not $S.ready) { return }
   if ($S.jpOnly) { $lbSum.Text = $(if ($need) { '일본판만 있습니다. 적용하면 대전맵 5곳과 항상 들어가는 것이 들어갑니다.' } else { '일본판에 모두 들어 있습니다.' }) }
   elseif ($S.base -eq 'off') { $lbSum.Text = "처음 적용합니다. 고른 것 $(@($opts | Where-Object { $S.on[$_.id] }).Count)개를 넣습니다." }
+  elseif ($S.base -eq 'old') { $lbSum.Text = '앞서 받은 v1.0.0 이 들어 있습니다. 적용하기를 누르면 12-26 수정판으로 바뀝니다.' }
   elseif ($ch.Count -gt 0) {
     $w = @($ch | ForEach-Object { "$($_[0]) $($_[1])" })
     $lbSum.Text = "바뀌는 것 $($ch.Count)개: " + $(if ($w.Count -gt 4) { ($w[0..3] -join ', ') + ' 등' } else { $w -join ', ' })
