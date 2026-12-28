@@ -1,4 +1,4 @@
-﻿# 삼국지12 PK 와룡 덕왕패치 v1.2.0 — 창에서 고른 것을 한꺼번에 넣고 빼는 곳
+﻿# 삼국지12 PK 와룡 덕왕패치 v1.2.1 — 창에서 고른 것을 한꺼번에 넣고 빼는 곳
 #   patch.ps1   : 맵과 기본 기능(발탁 랜덤, 보물 몰수, COST 4단계, 이름 한글 입력, 일기토 등용). 혼자서도 돕니다.
 #   parts\<이름> : 따로 만든 패치를 그대로 담은 것. 이 파일이 정해진 순서로 켜고 끕니다. 폴더를 빼면 그 항목만 «넣을 수 없음»이 됩니다.
 #   켜는 순서   : patch.ps1 → 출진 고침 → 흰 사각형 고침 → 무장 → 대기만성 → 발탁 코스트(둘 중 하나) → 26번 → 27번+이벤트 → 상인회장과 요격(자료가 들어 있을 때만). 끄는 순서는 반대입니다.
@@ -61,7 +61,7 @@ function Why($r) {
   return ((([string]$x[0]) -replace '^(멈춤|오류|ERROR|Error)( \(unexpected\))?: *', '') -replace ' *(아무것도 바꾸지 않았습니다|Nothing changed)\.', '').TrimEnd(' ', '.')
 }
 # 이 판에서 새로 생긴 «처음부터 체크» 항목. 이 폴더에서 이 판을 아직 적용한 적이 없으면(앞 판이 든 게임) 창이 이것도 체크해 보여 준다
-$newIn = @('wb', 's27', 'nj', 'db', 'ps', 'pg', 'cm', 'rm'); $applied = Join-Path $here 'applied_v1.2.0.txt'
+$newIn = @('wb', 's27', 'nj', 'db', 'ps', 'pg', 'cm', 'rm'); $applied = Join-Path $here 'applied_v1.2.0.txt'   # v1.2.1 은 항목이 v1.2.0 과 같아서 이 이름을 그대로 쓴다(1.2.0 폴더 위에 풀어도 고른 것이 남게)
 $clash = 'lock 다른 모드와 겹칩니다: '   # 창(selector.ps1)이 이 말로 «다른 모드 때문에 못 넣는 것»을 가려낸다
 function KitState($p) {
   $miss = @(@($p.kit, $(if ($p.files) { Join-Path (Split-Path $p.kit -Parent) $p.files })) | Where-Object { $_ -and -not (Test-Path -LiteralPath (Join-Path $partsDir $_)) })

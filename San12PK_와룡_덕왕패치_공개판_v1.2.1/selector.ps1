@@ -1,11 +1,11 @@
-﻿# 와룡 덕왕패치 v1.2.0 — 골라서 적용하는 창 (Windows PowerShell 5.1, 적용.bat 이 엶)
+﻿# 와룡 덕왕패치 v1.2.1 — 골라서 적용하는 창 (Windows PowerShell 5.1, 적용.bat 이 엶)
 #   이 창은 고르기만 합니다. 게임 파일을 읽고 쓰는 일은 모두 run.ps1 이 합니다(상태 읽기 -Status, 적용 -Pick, 되돌리기 -Restore, 와룡패치 깔기 -Install).
 #   -NoShow : 창을 만들기만 하고 띄우지 않음(시험용)
 param([switch]$NoShow)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $here = $PSScriptRoot
-$title = '와룡 덕왕패치 v1.2.0 - 골라서 적용하기'
+$title = '와룡 덕왕패치 v1.2.1 - 골라서 적용하기'
 $patchPs = Join-Path $here 'run.ps1'
 $rememberFile = Join-Path $here 'game_folder.txt'   # 직접 고른 게임 폴더를 기억
 trap { [void][System.Windows.Forms.MessageBox]::Show("창을 여는 중 오류가 났습니다. 게임 파일은 바꾸지 않았습니다.`n`n$_", $title, 'OK', 'Error'); break }
@@ -305,7 +305,7 @@ function Refresh-View() {
   if (-not $S.ready) { return }
   if ($S.jpOnly) { $lbSum.Text = $(if ($need) { '일본판만 있습니다. 적용하면 대전맵 3곳과 항상 들어가는 것이 들어갑니다.' } else { '일본판에 모두 들어 있습니다.' }) }
   elseif ($S.base -eq 'off') { $lbSum.Text = "처음 적용합니다. 고른 것 $(@($opts | Where-Object { $S.on[$_.id] }).Count)개를 넣습니다." }
-  elseif ($S.base -eq 'old') { $lbSum.Text = '앞서 받은 패치가 들어 있습니다. 적용하기를 누르면 v1.2.0 으로 바뀝니다.' }
+  elseif ($S.base -eq 'old') { $lbSum.Text = '앞서 받은 패치가 들어 있습니다. 적용하기를 누르면 v1.2.1 로 바뀝니다.' }
   elseif ($ch.Count -gt 0) {
     $w = @($ch | ForEach-Object { "$($_[0]) $($_[1])" })
     $lbSum.Text = "바뀌는 것 $($ch.Count)개: " + $(if ($w.Count -gt 4) { ($w[0..3] -join ', ') + ' 등' } else { $w -join ', ' })
