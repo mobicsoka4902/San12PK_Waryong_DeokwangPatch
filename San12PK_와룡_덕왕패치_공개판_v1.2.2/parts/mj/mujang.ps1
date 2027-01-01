@@ -104,7 +104,7 @@ public static class MJ {
   static bool Same(Stream f, long off, byte[] want) { var b = new byte[want.Length]; f.Position = off; Fill(f, b, b.Length); for (int i = 0; i < b.Length; i++) if (b[i] != want[i]) return false; return true; }
   // off = original length and every place we write still holds the original bytes; on = our length, our bytes, our tail.
   // Face pictures elsewhere in the file may differ (face editor, other builds); they are never touched. Else: length:<n> / used:<offset> / tail
-  public static string State(string target, string patch, string tailSha) {
+  public static string State(string target, string patch, string tailSha, string oldTailShas) {
     long ol, nl; var cs = Read(patch, out ol, out nl);
     using (var f = OpenR(target)) {
       if (f.Length != ol && f.Length != nl) return "length:" + f.Length;
@@ -112,7 +112,7 @@ public static class MJ {
       foreach (var c in cs) if (!Same(f, c.Off, on ? c.N : c.O)) return "used:" + c.Off;
       if (!on) return "off";
       if (tailSha == "") return "on";
-      using (var sha = SHA256.Create()) { f.Position = ol; return BitConverter.ToString(sha.ComputeHash(f)).Replace("-", "") == tailSha ? "on" : "tail"; }
+      using (var sha = SHA256.Create()) { f.Position = ol; string h = BitConverter.ToString(sha.ComputeHash(f)).Replace("-", ""); return h == tailSha ? "on" : Array.IndexOf((oldTailShas ?? "").Split(';'), h) >= 0 ? "old" : "tail"; }
     }
   }
   // rebuild resfiles_01.bin with the game's own face files (Data\KAO_*.S12). Everything that is not a face picture is kept. src is only read.
@@ -255,7 +255,7 @@ if ($Mode -eq 'Build') {
   Copy-Item -LiteralPath $KaoPath -Destination (Join-Path $FaceDir 'KAODATA.new') -Force
   $ko = Get-Sha (Join-Path $FaceDir 'KAODATA.orig'); $kn = Get-Sha (Join-Path $FaceDir 'KAODATA.new')
   "Item,OrigSHA256,NewSHA256`r`nresfiles_01.bin,$oh,$nh`r`nKAODATA.S12,$ko,$kn" | Set-Content -LiteralPath $InfoCsv -Encoding ASCII
-  "File,Size,SHA256`r`nface_patch.bin,$((Get-Item -LiteralPath $PatchBin).Length),$(Get-Sha $PatchBin)`r`nface_tail.bin,$((Get-Item -LiteralPath $TailBin).Length),$(Get-Sha $TailBin)" | Set-Content -LiteralPath (Join-Path $Kit 'face_parts.csv') -Encoding ASCII
+  "File,Size,SHA256,AltSHA256`r`nface_patch.bin,$((Get-Item -LiteralPath $PatchBin).Length),$(Get-Sha $PatchBin),`r`nface_tail.bin,$((Get-Item -LiteralPath $TailBin).Length),$(Get-Sha $TailBin),BFBE024F21E26AB063A3AEA2DE7071C9B6B187A9AFBA9FF5AE693E764F6B7130" | Set-Content -LiteralPath (Join-Path $Kit 'face_parts.csv') -Encoding ASCII
   Say "OK: face patch built. resfiles_01 orig $oh new $nh"
   exit 0
 }
@@ -273,7 +273,7 @@ $RepRoot = Join-Path $GameDir 'mujang_repair_backup'
 function Test-Free([string]$p) { try { $t = [IO.File]::Open($p, 'Open', 'ReadWrite', 'None'); $t.Close(); return $true } catch { return $false } }
 if ($Mode -eq 'Repair') {
   Say 'Checking files, nothing is changed yet (1-3 min)...'
-  $fix = @(); $block = @(); $info1 = Import-Csv -LiteralPath $PartsCsv; $tailSha = ($info1 | Where-Object { $_.File -eq 'face_tail.bin' }).SHA256
+  $fix = @(); $block = @(); $info1 = Import-Csv -LiteralPath $PartsCsv; $tr = $info1 | Where-Object { $_.File -eq 'face_tail.bin' }; $tailSha = $tr.SHA256; $tailOld = [string]$tr.AltSHA256
   foreach ($x in $info1) { if ((Get-Sha (Join-Path $FaceDir $x.File)) -ne $x.SHA256) { Fail "kit file damaged: face\$($x.File). Unzip the kit again. Nothing changed." } }
   $rows = @()
   foreach ($r in (Import-Csv -LiteralPath (Join-Path $Kit 'manifest.csv'))) { if ($r.Optional -ne '1') { $rows += ,@("PK\Scenario\$($r.File)", (Join-Path $Kit "scenario\orig\$($r.File)"), $r) } }
@@ -289,8 +289,8 @@ if ($Mode -eq 'Repair') {
   $kaoO = [IO.File]::ReadAllBytes((Join-Path $FaceDir 'KAODATA.orig')); $kaoN = [IO.File]::ReadAllBytes((Join-Path $FaceDir 'KAODATA.new'))
   $resBad = $false; $kaoBad = $true; $kh = ''
   if (Test-Path -LiteralPath $KaoPath) { $kh = Get-Sha $KaoPath; $kaoBad = @('on','off') -notcontains [MJ]::KaoState([IO.File]::ReadAllBytes($KaoPath), $kaoO, $kaoN) }
-  $rs = [MJ]::State($ResPath, $PatchBin, $tailSha)
-  if (@('on','off') -notcontains $rs) {
+  $rs = [MJ]::State($ResPath, $PatchBin, $tailSha, $tailOld)
+  if (@('on','off','old') -notcontains $rs) {
     $why = [MJ]::CanRebuild($ResPath, (Join-Path $GameDir 'Data'), $PatchBin)
     if ($why) { $block += "resfiles_01.bin cannot be repaired: $why" } else { $resBad = $true }
   }
@@ -324,7 +324,7 @@ if ($Mode -eq 'Repair') {
       Say 'Making the new face file...'
       if (Test-Path -LiteralPath $new) { Remove-Item -LiteralPath $new }
       [MJ]::Rebuild($ResPath, (Join-Path $GameDir 'Data'), $new, $PatchBin)
-      if ([MJ]::State($new, $PatchBin, $tailSha) -ne 'off') { throw 'the rebuilt face file is not usable (face files in Data were changed too)' }
+      if ([MJ]::State($new, $PatchBin, $tailSha, $tailOld) -ne 'off') { throw 'the rebuilt face file is not usable (face files in Data were changed too)' }
       $list += [pscustomobject]@{ File = 'resfiles_01.bin'; Before = (Get-Sha $ResPath); After = (Get-Sha $new) }
     }
     foreach ($x in $fix) {   # copy every present file first
@@ -386,7 +386,7 @@ if ($Mode -eq 'Status') {
   }
   function Tally([string]$s, [string]$n) { if ($s -eq 'on') { $script:on++ } elseif ($s -eq 'off') { $script:off++ } elseif ($s -eq 'mixed') { $script:alt++ } else { $script:bad += $n } }
   if ((Test-Path -LiteralPath $ResPath) -and (Test-Path -LiteralPath $KaoPath)) {
-    Tally ([MJ]::State($ResPath, $PatchBin, '')) 'resfiles_01.bin'
+    Tally ([MJ]::State($ResPath, $PatchBin, '', '')) 'resfiles_01.bin'
     Tally ([MJ]::KaoState([IO.File]::ReadAllBytes($KaoPath), [IO.File]::ReadAllBytes((Join-Path $FaceDir 'KAODATA.orig')), [IO.File]::ReadAllBytes((Join-Path $FaceDir 'KAODATA.new')))) 'Data\KAODATA.S12'
   } else { $bad += 'resfiles_01.bin / Data\KAODATA.S12' }
   $dc = Join-Path $GameDir 'rules\Scenario0.dc'
@@ -425,7 +425,7 @@ foreach ($k in @(@('KAODATA.orig','OrigSHA256'),@('KAODATA.new','NewSHA256'))) {
   if ((Get-Sha (Join-Path $FaceDir $k[0])) -ne $info['KAODATA.S12'].($k[1])) { Fail "kit file damaged: face\$($k[0]). Unzip the kit again. Nothing changed." }
 }
 $resTodo = $false; $kaoTodo = $false
-$rs = [MJ]::State($ResPath, $PatchBin, $parts['face_tail.bin'].SHA256)
+$rs = [MJ]::State($ResPath, $PatchBin, $parts['face_tail.bin'].SHA256, [string]$parts['face_tail.bin'].AltSHA256)   # old = faces of v1.0.3 or older: replaced by the new ones (On) or removed (Off)
 if ($rs -ne $Mode.ToLower()) {
   if ($rs -like 'length:*') { Fail "resfiles_01.bin has an unexpected length ($($rs.Substring(7)) bytes). Faces were added to it or it comes from another version. Nothing changed." }
   if ($rs -like 'used:*') { Fail "resfiles_01.bin: a place this patch uses (offset $($rs.Substring(5))) is already used by other faces. Nothing changed." }
@@ -504,7 +504,9 @@ if ($resTodo) {
   if ($err) {
     Say "ERROR while writing faces: $err. Undoing..."
     try { [MJ]::Apply($ResPath, $PatchBin, $TailBin, -not $on) } catch {}
-    if ((Get-Sha $ResPath) -eq $resBefore) { Fail 'undone. Nothing changed.' } else { Fail 'undo failed. resfiles_01.bin may be broken.' }
+    if ((Get-Sha $ResPath) -eq $resBefore) { Fail 'undone. Nothing changed.' }
+    $rs2 = ''; try { $rs2 = [MJ]::State($ResPath, $PatchBin, $parts['face_tail.bin'].SHA256, [string]$parts['face_tail.bin'].AltSHA256) } catch {}
+    if ($rs -eq 'old' -and @('on','off') -contains $rs2) { Fail 'resfiles_01.bin is not broken, but the officer faces differ from before. Close the game and the face editor and run this again to continue.' } else { Fail 'undo failed. resfiles_01.bin may be broken.' }
   }
 }
 if ($kaoTodo) {
@@ -541,5 +543,5 @@ if ($dcTodo) {
   try { [TK]::Apply($DcPath, $DcPatch, $on) } catch { Fail "error while writing rules\Scenario0.dc: $($_.Exception.Message). Run this again (it repairs a half-written state); backup is in the kit backup folder." }
   if ([TK]::State($DcPath, $DcPatch) -ne $Mode.ToLower()) { Fail 'rules\Scenario0.dc check after writing failed.' }
 }
-Say "OK: $Mode done. faces $(if($resTodo){'changed'}else{'already ok'}), scenarios changed $($scTodo.Count), messages changed $($msgTodo.Count), exe places changed $($exeTodo.Count), skills $(if($dcTodo){'changed'}else{'already ok'})."
+Say "OK: $Mode done. faces $(if($rs -eq 'old'){'replaced by the new pictures'}elseif($resTodo){'changed'}else{'already ok'}), scenarios changed $($scTodo.Count), messages changed $($msgTodo.Count), exe places changed $($exeTodo.Count), skills $(if($dcTodo){'changed'}else{'already ok'})."
 exit 0
