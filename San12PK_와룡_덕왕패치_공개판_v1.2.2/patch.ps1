@@ -405,7 +405,7 @@ $featFiles = @{
 $exe = Join-Path $game $exeName; $jpExe = Join-Path $game $jpName
 $hasCm = Test-Path -LiteralPath $exe; $hasJp = Test-Path -LiteralPath $jpExe
 $arcName = 'resfiles_newmap.bin'; $arcSha = 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE'; $arcPrev = @('8527AE3F1BC2335DD356B343F0E4D9BA6026A21D17C352F8DDC7CD3E91312279', 'F2C6985FA353C985F4B39BEE5719C29FA7E9FF5F96F7DEA04E0015F6D6F6C70B', '0CCD20008D25FDAC2AF466772B6C1BF4622BD66036279607EA19809288A378B7')   # arcPrev = 앞서 올린 덕왕패치 v1.1.0, v1.0.0 이 만든 것
-$nmSha = '0B17FC9A8260FD227051A240ED39E864C8441D7096AE46D4269E365F04865C8E'   # data\newmap.txt (줄 끝 문자 CR 빼고 계산)
+$nmSha = 'EE00F517E20529024E9CB795CBDDB57F12160E5582B605F552B0B9FA9D15E352'   # data\newmap.txt (줄 끝 문자 CR 빼고 계산)
 # 앞서 올린 v1.0.0, v1.1.0 이 실행 파일에 써 둔 값 중 이 판이 다르게 쓰는 자리: (파일 자리, 앞 값, 지금 값). 앞 값이면 이 판 것으로 보고 이어받는다
 $v1Sites = @(
   @(235479L,'E994251237','E924071237'),   # 적벽: 광정·분지가 쓰던 자리와 빈자리 (아래 15줄)
